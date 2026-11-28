@@ -275,7 +275,7 @@ if ($aksi === 'bayar') {
         $noTransaksi = generate_no_transaksi($config);
 
         foreach ($cart as $item) {
-            $sqlStok = 'UPDATE barang SET stok = stok - ? WHERE id_barang = ? AND stok >= ?';
+           $sqlStok = 'UPDATE barang SET stok = stok - ? WHERE id_barang = ? AND CAST(stok AS UNSIGNED) >= CAST(? AS UNSIGNED)';
             $stmtStok = $config->prepare($sqlStok);
             $stmtStok->execute([$item['jumlah'], $item['id_barang'], $item['jumlah']]);
 
